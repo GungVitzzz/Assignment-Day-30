@@ -16,32 +16,32 @@ Mini Project **Full Stack Web Development – React** (Case Study: Marketplace).
 
 ## Teknologi
 
-| Teknologi | Penggunaan |
-| --- | --- |
-| React 19 | UI berbasis komponen dan state |
-| Vite 8 | Development server dan build |
-| Tailwind CSS 4 | Styling |
-| React Router 7 | Routing halaman |
-| `@base-ui/react` | Primitive untuk komponen UI |
+| Teknologi                        | Penggunaan                     |
+| -------------------------------- | ------------------------------ |
+| React 19                         | UI berbasis komponen dan state |
+| Vite 8                           | Development server dan build   |
+| Tailwind CSS 4                   | Styling                        |
+| React Router 7                   | Routing halaman                |
+| `@base-ui/react`                 | Primitive untuk komponen UI    |
 | `class-variance-authority`, `cn` | Variasi dan penggabungan class |
-| Vitest, Testing Library, jsdom | Test komponen dan perilaku |
-| ESLint | Pemeriksaan kode |
+| Vitest, Testing Library, jsdom   | Test komponen dan perilaku     |
+| ESLint                           | Pemeriksaan kode               |
 
 ## Sumber Data API
 
 Base URL: `https://fakestoreapi.com`
 
-| Method | Endpoint | Penggunaan |
-| --- | --- | --- |
-| `POST` | `/auth/login` | Login dan memperoleh token |
-| `GET` | `/products` | Memuat katalog produk |
-| `GET` | `/products/categories` | Memuat kategori filter |
-| `GET` | `/products/{id}` | Memuat detail produk |
-| `POST` | `/products` | Menambahkan produk |
-| `PUT` | `/products/{id}` | Mengubah produk |
-| `DELETE` | `/products/{id}` | Menghapus produk |
-| `GET` | `/users` | Memuat daftar pengguna |
-| `GET` | `/users/{id}` | Memuat detail pengguna |
+| Method   | Endpoint               | Penggunaan                 |
+| -------- | ---------------------- | -------------------------- |
+| `POST`   | `/auth/login`          | Login dan memperoleh token |
+| `GET`    | `/products`            | Memuat katalog produk      |
+| `GET`    | `/products/categories` | Memuat kategori filter     |
+| `GET`    | `/products/{id}`       | Memuat detail produk       |
+| `POST`   | `/products`            | Menambahkan produk         |
+| `PUT`    | `/products/{id}`       | Mengubah produk            |
+| `DELETE` | `/products/{id}`       | Menghapus produk           |
+| `GET`    | `/users`               | Memuat daftar pengguna     |
+| `GET`    | `/users/{id}`          | Memuat detail pengguna     |
 
 Request ke endpoint pengguna menyertakan token autentikasi sebagai Bearer token.
 
@@ -79,12 +79,12 @@ npm run dev
 
 Buka URL yang ditampilkan Vite, biasanya `http://localhost:5173`.
 
-| Perintah | Fungsi |
-| --- | --- |
-| `npm run dev` | Menjalankan development server |
-| `npm test` | Menjalankan test dengan Vitest |
-| `npm run lint` | Memeriksa kode dengan ESLint |
-| `npm run build` | Membuat build production di `dist/` |
+| Perintah          | Fungsi                                    |
+| ----------------- | ----------------------------------------- |
+| `npm run dev`     | Menjalankan development server            |
+| `npm test`        | Menjalankan test dengan Vitest            |
+| `npm run lint`    | Memeriksa kode dengan ESLint              |
+| `npm run build`   | Membuat build production di `dist/`       |
 | `npm run preview` | Menjalankan build production secara lokal |
 
 ## Catatan
