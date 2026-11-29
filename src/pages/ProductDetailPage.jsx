@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import Container from "@/components/layout/Container";
 import useProductDetail from "@/hooks/useProductDetail";
+import { formatPrice } from "@/lib/formatPrice";
 
 function ProductDetailPage() {
   const { id } = useParams();
@@ -11,7 +12,7 @@ function ProductDetailPage() {
   if (loading) {
     return (
       <Container className="py-8">
-        <p role="status">Memuat produk...</p>
+        <p role="status">Loading product...</p>
       </Container>
     );
   }
@@ -27,7 +28,7 @@ function ProductDetailPage() {
   return (
     <Container className="flex flex-col gap-6 py-8">
       <Link to="/" className={buttonVariants()}>
-        Kembali ke katalog
+        Back to catalog
       </Link>
       <div className="grid gap-8 md:grid-cols-2 md:items-start">
         <div className="flex aspect-square items-center justify-center rounded-xl border border-border bg-card p-6">
@@ -45,12 +46,7 @@ function ProductDetailPage() {
           <p className="text-sm text-muted-foreground">
             Rating: {product.rating.rate} / 5 ({product.rating.count} reviews)
           </p>
-          <p className="text-2xl font-semibold">
-            {new Intl.NumberFormat("en-US", {
-              style: "currency",
-              currency: "USD"
-            }).format(product.price)}
-          </p>
+          <p className="text-2xl font-semibold">{formatPrice(product.price)}</p>
           <p className="leading-relaxed text-muted-foreground">
             {product.description}
           </p>

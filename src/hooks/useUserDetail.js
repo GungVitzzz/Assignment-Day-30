@@ -13,13 +13,13 @@ function useUserDetail(id, token) {
     })
       .then((response) => {
         if (!response.ok) {
-          throw new Error("Gagal mengambil detail pengguna.");
+          throw new Error("Failed to fetch user details.");
         }
         return response.json();
       })
       .then((user) => {
         if (!isUser(user)) {
-          throw new Error("Data pengguna tidak valid.");
+          throw new Error("Invalid user data.");
         }
 
         if (!controller.signal.aborted) {
@@ -31,11 +31,11 @@ function useUserDetail(id, token) {
           return;
         }
 
-        console.error("Gagal memuat detail pengguna:", error);
+        console.error("Failed to load user details:", error);
         setResult({
           id,
           user: null,
-          error: "Gagal memuat detail pengguna. Silakan coba lagi."
+          error: "Failed to load user details. Please try again."
         });
       });
 

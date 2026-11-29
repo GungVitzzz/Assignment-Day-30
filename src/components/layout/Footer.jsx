@@ -3,21 +3,23 @@ import { paymentLogo, brandLogo } from "@/data/brands";
 import { footerLinks } from "@/data/footerLinks";
 import { Link } from "react-router-dom";
 
-function Footer() {
-  const footerSections = footerLinks.map((section) => (
-    <div className="flex flex-col" key={section.id}>
-      <h3 className="text-base font-semibold mb-5">{section.title}</h3>
+function FooterColumn({ title, links }) {
+  return (
+    <div className="flex flex-col">
+      <h3 className="text-base font-semibold mb-5">{title}</h3>
 
       <ul className="flex flex-col gap-y-3">
-        {section.links.map((link) => (
+        {links.map((link) => (
           <li key={link.label}>
             <span className="text-base font-normal">{link.label}</span>
           </li>
         ))}
       </ul>
     </div>
-  ));
+  );
+}
 
+function Footer() {
   return (
     <footer className="mt-12 border-t border-border">
       <Container className="py-6 space-y-12">
@@ -33,7 +35,13 @@ function Footer() {
           </div>
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-x-8 gap-y-8">
-            {footerSections}
+            {footerLinks.map((section) => (
+              <FooterColumn
+                key={section.id}
+                title={section.title}
+                links={section.links}
+              />
+            ))}
           </div>
         </div>
         <div className="flex flex-col flex-wrap items-center justify-center gap-8 mt-20">

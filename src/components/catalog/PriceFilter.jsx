@@ -5,7 +5,7 @@ import { style } from "@/data/styles";
 function PriceFilter({ range, setRange, priceBounds }) {
   return (
     <section className={style.section}>
-      <h2 className="text-sm font-semibold">Price</h2>
+      <h2 className={style.h2}>Price</h2>
 
       <Slider
         value={range}

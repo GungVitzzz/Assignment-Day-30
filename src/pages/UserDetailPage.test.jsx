@@ -72,11 +72,11 @@ describe("UserDetailPage", () => {
 
     expect(
       await screen.findByText(
-        "Gagal memuat detail pengguna. Silakan coba lagi."
+        "Failed to load user details. Please try again."
       )
     ).toBeTruthy();
     expect(
-      screen.getByRole("link", { name: "Kembali ke daftar pengguna" })
+      screen.getByRole("link", { name: "Back to user list" })
     ).toBeTruthy();
   });
 });

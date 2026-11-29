@@ -7,11 +7,6 @@ import Container from "./Container";
 
 function Header() {
   const { token, logout } = useAuth();
-  const icons = headerIcons.map((icon) => (
-    <span key={icon.id}>
-      <img src={icon.src} alt={icon.alt} />
-    </span>
-  ));
 
   return (
     <header>
@@ -26,19 +21,25 @@ function Header() {
         </Link>
 
         <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-6">{icons}</div>
+          <div className="flex items-center gap-6">
+            {headerIcons.map((icon) => (
+              <span key={icon.id}>
+                <img src={icon.src} alt={icon.alt} />
+              </span>
+            ))}
+          </div>
           {token ? (
             <>
               <Link to="/users" className="font-semibold hover:underline">
-                Pengguna
+                Users
               </Link>
               <Button type="button" variant="outline" onClick={logout}>
-                Keluar
+                Log out
               </Button>
             </>
           ) : (
             <Link to="/login" className={buttonVariants()}>
-              Masuk
+              Log in
             </Link>
           )}
         </div>

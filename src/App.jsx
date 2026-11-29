@@ -15,7 +15,7 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <div>
-          <div className="z-50 border-b border-border bg-background">
+          <div className="border-b border-border bg-background">
             <Header />
             <Navbar />
           </div>

@@ -19,13 +19,13 @@ function useUserList(token) {
     })
       .then((response) => {
         if (!response.ok) {
-          throw new Error("Gagal mengambil daftar pengguna.");
+          throw new Error("Failed to fetch user list.");
         }
         return response.json();
       })
       .then((data) => {
         if (!Array.isArray(data) || !data.every(isUser)) {
-          throw new Error("Data pengguna tidak valid.");
+          throw new Error("Invalid user data.");
         }
 
         setUsers(data);
@@ -35,8 +35,8 @@ function useUserList(token) {
           return;
         }
 
-        console.error("Gagal memuat pengguna:", error);
-        setError("Gagal memuat daftar pengguna. Silakan coba login kembali.");
+        console.error("Failed to load user:", error);
+        setError("Failed to load user list. Please log in again.");
       })
       .finally(() => {
         if (!controller.signal.aborted) {

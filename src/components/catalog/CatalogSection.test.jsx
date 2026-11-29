@@ -117,17 +117,17 @@ describe("CatalogSection", () => {
     renderCatalog();
 
     await screen.findByRole("heading", { name: initialProduct.title });
-    await user.click(screen.getByRole("button", { name: "Tambah produk" }));
-    await user.type(screen.getByLabelText("Nama produk"), "New Item");
-    await user.type(screen.getByLabelText("Harga (USD)"), "12.5");
+    await user.click(screen.getByRole("button", { name: "Add product" }));
+    await user.type(screen.getByLabelText("Product name"), "New Item");
+    await user.type(screen.getByLabelText("Price (USD)"), "12.5");
     await user.type(
-      screen.getByLabelText("URL gambar"),
+      screen.getByLabelText("Image URL"),
       "https://example.test/new-item.png"
     );
-    await user.type(screen.getByLabelText("Deskripsi"), "A new item.");
-    const form = screen.getByLabelText("Nama produk").closest("form");
+    await user.type(screen.getByLabelText("Description"), "A new item.");
+    const form = screen.getByLabelText("Product name").closest("form");
     await user.click(
-      within(form).getByRole("button", { name: "Tambah produk" })
+      within(form).getByRole("button", { name: "Add product" })
     );
 
     expect(
@@ -143,11 +143,11 @@ describe("CatalogSection", () => {
     const productCard = screen
       .getByRole("heading", { name: initialProduct.title })
       .closest("article");
-    await user.click(within(productCard).getByRole("button", { name: "Ubah" }));
-    const titleInput = screen.getByLabelText("Nama produk");
+    await user.click(within(productCard).getByRole("button", { name: "Edit" }));
+    const titleInput = screen.getByLabelText("Product name");
     await user.clear(titleInput);
     await user.type(titleInput, "Updated Backpack");
-    await user.click(screen.getByRole("button", { name: "Simpan perubahan" }));
+    await user.click(screen.getByRole("button", { name: "Save changes" }));
 
     expect(
       await screen.findByRole("heading", { name: "Updated Backpack" })
@@ -162,7 +162,7 @@ describe("CatalogSection", () => {
     const productCard = screen
       .getByRole("heading", { name: initialProduct.title })
       .closest("article");
-    await user.click(within(productCard).getByRole("button", { name: "Hapus" }));
+    await user.click(within(productCard).getByRole("button", { name: "Delete" }));
 
     await waitFor(() => {
       expect(

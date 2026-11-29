@@ -61,7 +61,7 @@ describe("ProductDetailPage", () => {
     renderProductDetail();
 
     expect(
-      await screen.findByText("Gagal memuat produk. Silakan coba lagi.")
+      await screen.findByText("Failed to load product. Please try again.")
     ).toBeTruthy();
   });
 });

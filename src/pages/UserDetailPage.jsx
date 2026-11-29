@@ -12,7 +12,7 @@ function UserDetailPage() {
   if (loading) {
     return (
       <Container className="py-8">
-        <p role="status">Memuat pengguna...</p>
+        <p role="status">Loading user...</p>
       </Container>
     );
   }
@@ -22,38 +22,39 @@ function UserDetailPage() {
       <Container className="space-y-4 py-8">
         <p role="alert">{error}</p>
         <Link to="/users" className={buttonVariants()}>
-          Kembali ke daftar pengguna
+          Back to user list
         </Link>
       </Container>
     );
   }
 
+  const { name, username, email, phone, address } = user;
+
   return (
     <Container className="space-y-6 py-8">
       <Link to="/users" className={buttonVariants({ variant: "outline" })}>
-        Kembali ke daftar pengguna
+        Back to user list
       </Link>
       <section className="max-w-2xl space-y-5 rounded-xl border border-border bg-card p-6">
         <div>
           <h1 className="text-2xl font-semibold capitalize tracking-tight">
-            {user.name.firstname} {user.name.lastname}
+            {name.firstname} {name.lastname}
           </h1>
-          <p className="mt-1 text-muted-foreground">@{user.username}</p>
+          <p className="mt-1 text-muted-foreground">@{username}</p>
         </div>
         <dl className="grid gap-4 sm:grid-cols-2">
           <div>
             <dt className="text-sm text-muted-foreground">Email</dt>
-            <dd>{user.email}</dd>
+            <dd>{email}</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted-foreground">Telepon</dt>
-            <dd>{user.phone}</dd>
+            <dt className="text-sm text-muted-foreground">Phone</dt>
+            <dd>{phone}</dd>
           </div>
           <div className="sm:col-span-2">
-            <dt className="text-sm text-muted-foreground">Alamat</dt>
+            <dt className="text-sm text-muted-foreground">Address</dt>
             <dd className="capitalize">
-              {user.address.street} {user.address.number}, {user.address.city},{" "}
-              {user.address.zipcode}
+              {`${address.street} ${address.number}, ${address.city}, ${address.zipcode}`}
             </dd>
           </div>
         </dl>

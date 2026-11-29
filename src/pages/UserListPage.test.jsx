@@ -77,7 +77,7 @@ describe("UserListPage", () => {
 
     expect(
       await screen.findByText(
-        "Gagal memuat daftar pengguna. Silakan coba login kembali."
+        "Failed to load user list. Please log in again."
       )
     ).toBeTruthy();
   });

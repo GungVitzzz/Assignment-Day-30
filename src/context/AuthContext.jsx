@@ -16,22 +16,17 @@ export function AuthProvider({ children }) {
     });
 
     if (!response.ok) {
-      throw new Error("Username atau password tidak valid.");
+      throw new Error("Invalid username or password.");
     }
 
     const data = await response.json();
-    if (
-      data === null ||
-      typeof data !== "object" ||
-      Array.isArray(data) ||
-      typeof data.token !== "string" ||
-      data.token.length === 0
-    ) {
-      throw new Error("Respons login tidak berisi token yang valid.");
+    const newToken = data?.token;
+    if (typeof newToken !== "string" || newToken === "") {
+      throw new Error("Login response does not contain a valid token.");
     }
 
-    window.sessionStorage.setItem(tokenStorageKey, data.token);
-    setToken(data.token);
+    window.sessionStorage.setItem(tokenStorageKey, newToken);
+    setToken(newToken);
   };
 
   const logout = () => {

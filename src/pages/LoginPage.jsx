@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Container from "@/components/layout/Container";
 import { useAuth } from "@/context/useAuth";
+import { style } from "@/data/styles";
 
 function LoginPage() {
   const { login } = useAuth();
@@ -21,9 +22,8 @@ function LoginPage() {
     try {
       await login({ username, password });
       navigate(location.state?.from?.pathname ?? "/users", { replace: true });
-    } catch (error) {
-      console.error("Login gagal:", error);
-      setError(error.message || "Login gagal. Silakan coba lagi.");
+    } catch (err) {
+      setError(err.message || "Failed to log in. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -33,9 +33,9 @@ function LoginPage() {
     <Container className="py-8">
       <section className="mx-auto w-full max-w-md space-y-6 rounded-xl border border-border bg-card p-6">
         <div className="space-y-2">
-          <h1 className="text-2xl font-semibold tracking-tight">Masuk</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Log in</h1>
           <p className="text-sm text-muted-foreground">
-            Masuk untuk melihat daftar dan detail pengguna.
+            Log in to view the user list and details.
           </p>
         </div>
         {error && <p role="alert">{error}</p>}
@@ -43,7 +43,7 @@ function LoginPage() {
           <label className="flex flex-col gap-1 text-sm font-medium">
             Username
             <input
-              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+              className={style.input}
               name="username"
               autoComplete="username"
               value={username}
@@ -54,7 +54,7 @@ function LoginPage() {
           <label className="flex flex-col gap-1 text-sm font-medium">
             Password
             <input
-              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+              className={style.input}
               name="password"
               type="password"
               autoComplete="current-password"
@@ -64,11 +64,11 @@ function LoginPage() {
             />
           </label>
           <Button type="submit" className="w-full" disabled={submitting}>
-            {submitting ? "Memproses..." : "Masuk"}
+            {submitting ? "Processing..." : "Log in"}
           </Button>
         </form>
         <Link to="/" className="text-sm text-muted-foreground hover:underline">
-          Kembali ke katalog
+          Back to catalog
         </Link>
       </section>
     </Container>

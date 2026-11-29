@@ -1,9 +1,9 @@
 import ProductCard from "./ProductCard";
 
-function ProductGrid({ paginatedProduct, onEdit, onDelete, disabled }) {
+function ProductGrid({ products, onEdit, onDelete, disabled }) {
   return (
-    <div className="grid min-w-0 flex-[3_1_30rem] gap-6 grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))]">
-      {paginatedProduct.map((item) => (
+    <div className="grid gap-6 grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))]">
+      {products.map((item) => (
         <ProductCard
           key={item.id}
           item={item}

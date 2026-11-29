@@ -1,6 +1,17 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { priceRange } from "@/data/filters";
-import { useState } from "react";
+import { style } from "@/data/styles";
+import { cn } from "@/lib/utils";
+
+function Field({ label, className, children }) {
+  return (
+    <label className={cn("flex flex-col gap-1 text-sm font-medium", className)}>
+      {label}
+      {children}
+    </label>
+  );
+}
 
 function ProductForm({ product, categories, saving, onSubmit, onCancel }) {
   const [values, setValues] = useState(() => ({
@@ -25,28 +36,25 @@ function ProductForm({ product, categories, saving, onSubmit, onCancel }) {
     });
   };
 
-  const inputClassName =
-    "w-full rounded-md border border-input bg-background px-3 py-2 text-sm";
+  const idleLabel = product ? "Save changes" : "Add product";
 
   return (
     <form
       className="grid gap-4 rounded-xl border border-border bg-card p-4 md:grid-cols-2"
       onSubmit={handleSubmit}
     >
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        Nama produk
+      <Field label="Product name">
         <input
-          className={inputClassName}
+          className={style.input}
           name="title"
           value={values.title}
           onChange={handleChange}
           required
         />
-      </label>
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        Kategori
+      </Field>
+      <Field label="Category">
         <select
-          className={inputClassName}
+          className={style.input}
           name="category"
           value={values.category}
           onChange={handleChange}
@@ -58,11 +66,10 @@ function ProductForm({ product, categories, saving, onSubmit, onCancel }) {
             </option>
           ))}
         </select>
-      </label>
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        Harga (USD)
+      </Field>
+      <Field label="Price (USD)">
         <input
-          className={inputClassName}
+          className={style.input}
           name="price"
           type="number"
           min={priceRange.min}
@@ -71,36 +78,30 @@ function ProductForm({ product, categories, saving, onSubmit, onCancel }) {
           onChange={handleChange}
           required
         />
-      </label>
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        URL gambar
+      </Field>
+      <Field label="Image URL">
         <input
-          className={inputClassName}
+          className={style.input}
           name="image"
           type="url"
           value={values.image}
           onChange={handleChange}
           required
         />
-      </label>
-      <label className="flex flex-col gap-1 text-sm font-medium md:col-span-2">
-        Deskripsi
+      </Field>
+      <Field label="Description" className="md:col-span-2">
         <textarea
-          className={inputClassName}
+          className={style.input}
           name="description"
           rows={4}
           value={values.description}
           onChange={handleChange}
           required
         />
-      </label>
+      </Field>
       <div className="flex gap-2 md:col-span-2">
         <Button type="submit" disabled={saving}>
-          {saving
-            ? "Menyimpan..."
-            : product
-              ? "Simpan perubahan"
-              : "Tambah produk"}
+          {saving ? "Saving..." : idleLabel}
         </Button>
         <Button
           type="button"
@@ -108,7 +109,7 @@ function ProductForm({ product, categories, saving, onSubmit, onCancel }) {
           onClick={onCancel}
           disabled={saving}
         >
-          Batal
+          Cancel
         </Button>
       </div>
     </form>

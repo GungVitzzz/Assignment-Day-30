@@ -16,20 +16,20 @@ function useProductDetail(id) {
     })
       .then((response) => {
         if (!response.ok) {
-          throw new Error("Gagal mengambil data produk.");
+          throw new Error("Failed to fetch product data.");
         }
         return response.json();
       })
       .then((data) => {
         if (!isProduct(data)) {
-          throw new Error("Data produk tidak valid.");
+          throw new Error("Invalid product data.");
         }
 
         if (controller.signal.aborted) {
           return;
         }
 
-        console.log("Detail produk:", data);
+        console.log("Product details:", data);
         setProductResult({ id, product: data, error: null });
       })
       .catch((error) => {
@@ -37,11 +37,11 @@ function useProductDetail(id) {
           return;
         }
 
-        console.error("Gagal ambil data produk:", error);
+        console.error("Failed to fetch product data:", error);
         setProductResult({
           id,
           product: null,
-          error: "Gagal memuat produk. Silakan coba lagi."
+          error: "Failed to load product. Please try again."
         });
       });
 
