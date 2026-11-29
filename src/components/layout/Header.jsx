@@ -1,6 +1,6 @@
 import { headerIcons } from "@/data/headerAssets";
 import { brandLogo } from "@/data/brands";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/context/useAuth";
 import Container from "./Container";
@@ -37,7 +37,9 @@ function Header() {
               </Button>
             </>
           ) : (
-            <Button render={<Link to="/login" />}>Masuk</Button>
+            <Link to="/login" className={buttonVariants()}>
+              Masuk
+            </Link>
           )}
         </div>
       </Container>

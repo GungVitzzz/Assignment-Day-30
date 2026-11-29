@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import Container from "@/components/layout/Container";
 import { useAuth } from "@/context/useAuth";
 import useUserDetail from "@/hooks/useUserDetail";
@@ -21,16 +21,18 @@ function UserDetailPage() {
     return (
       <Container className="space-y-4 py-8">
         <p role="alert">{error}</p>
-        <Button render={<Link to="/users" />}>Kembali ke daftar pengguna</Button>
+        <Link to="/users" className={buttonVariants()}>
+          Kembali ke daftar pengguna
+        </Link>
       </Container>
     );
   }
 
   return (
     <Container className="space-y-6 py-8">
-      <Button render={<Link to="/users" />} variant="outline">
+      <Link to="/users" className={buttonVariants({ variant: "outline" })}>
         Kembali ke daftar pengguna
-      </Button>
+      </Link>
       <section className="max-w-2xl space-y-5 rounded-xl border border-border bg-card p-6">
         <div>
           <h1 className="text-2xl font-semibold capitalize tracking-tight">

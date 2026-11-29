@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import Container from "@/components/layout/Container";
 import useProductDetail from "@/hooks/useProductDetail";
 
@@ -26,7 +26,9 @@ function ProductDetailPage() {
 
   return (
     <Container className="flex flex-col gap-6 py-8">
-      <Button render={<Link to="/" />}>Kembali ke katalog</Button>
+      <Link to="/" className={buttonVariants()}>
+        Kembali ke katalog
+      </Link>
       <div className="grid gap-8 md:grid-cols-2 md:items-start">
         <div className="flex aspect-square items-center justify-center rounded-xl border border-border bg-card p-6">
           <img
