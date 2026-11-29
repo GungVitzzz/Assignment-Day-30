@@ -10,18 +10,26 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
       >
         Previous
       </Button>
-      {Array.from({ length: totalPages }, (_, index) => index + 1).map(
-        (page) => (
-          <Button
-            key={page}
-            variant={page === currentPage ? "default" : "outline"}
-            aria-current={page === currentPage ? "page" : undefined}
-            onClick={() => onPageChange(page)}
-          >
-            {page}
-          </Button>
-        )
-      )}
+      <div className="hidden items-center gap-2 sm:flex">
+        {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+          (page) => (
+            <Button
+              key={page}
+              variant={page === currentPage ? "default" : "outline"}
+              aria-current={page === currentPage ? "page" : undefined}
+              onClick={() => onPageChange(page)}
+            >
+              {page}
+            </Button>
+          )
+        )}
+      </div>
+      <span
+        className="text-sm text-muted-foreground sm:hidden"
+        aria-live="polite"
+      >
+        {currentPage} / {totalPages}
+      </span>
       <Button
         variant="outline"
         disabled={currentPage >= totalPages}

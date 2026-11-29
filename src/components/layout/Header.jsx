@@ -1,39 +1,44 @@
-import { iconLinks, userProfile } from "@/data/headerAssets";
+import { headerIcons } from "@/data/headerAssets";
 import { brandLogo } from "@/data/brands";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { useAuth } from "@/context/useAuth";
 import Container from "./Container";
 
 function Header() {
-  const icons = iconLinks.map((icon) => (
-    <a key={icon.id} href={icon.href}>
+  const { token, logout } = useAuth();
+  const icons = headerIcons.map((icon) => (
+    <span key={icon.id}>
       <img src={icon.src} alt={icon.alt} />
-    </a>
+    </span>
   ));
 
   return (
     <header>
       <Container className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
-        <a href={brandLogo.href} className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <img
             src={brandLogo.src}
             alt={brandLogo.alt}
             className="h-10 w-auto"
           />
           <p className="text-2xl font-bold">{brandLogo.name}</p>
-        </a>
+        </Link>
 
-        <div className="flex gap-4 items-center">
-          <div className="flex items-center gap-6 flex-wrap">{icons}</div>
-
-          <a href={userProfile.href} className="flex items-center gap-3">
-            <img
-              src={userProfile.avatarSrc}
-              alt={userProfile.avatarAlt}
-              className="h-10 w-10 rounded-full object-cover bg-cyan-400"
-            />
-            <span className="font-semibold">
-              {userProfile.greeting}, {userProfile.name}
-            </span>
-          </a>
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="flex items-center gap-6">{icons}</div>
+          {token ? (
+            <>
+              <Link to="/users" className="font-semibold hover:underline">
+                Pengguna
+              </Link>
+              <Button type="button" variant="outline" onClick={logout}>
+                Keluar
+              </Button>
+            </>
+          ) : (
+            <Button render={<Link to="/login" />}>Masuk</Button>
+          )}
         </div>
       </Container>
     </header>

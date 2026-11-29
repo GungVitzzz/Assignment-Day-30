@@ -3,29 +3,26 @@ import { Button } from "@/components/ui/button";
 import Container from "./Container";
 
 function Navbar() {
-  const category = categories.map((cat, index) => (
-    <li key={cat + index}>
-      <a
-        href="#"
-        className="font-medium hover:text-ring hover:underline hover:decoration-solid"
-      >
-        {cat}
-      </a>
-    </li>
-  ));
-
   return (
-    <nav>
+    <div>
       <Container className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-3">
-        <ul className="flex flex-wrap min-w-0 gap-x-4 gap-y-2">{category}</ul>
+        <ul className="flex flex-wrap min-w-0 gap-x-4 gap-y-2">
+          {categories.map((category) => (
+            <li key={category}>
+              <span className="font-medium">{category}</span>
+            </li>
+          ))}
+        </ul>
         <div className="flex items-center gap-3">
-          <Button type="button">Explore</Button>
-          <Button type="button" variant="outline">
+          <Button type="button" disabled>
+            Explore
+          </Button>
+          <Button type="button" variant="outline" disabled>
             Sale
           </Button>
         </div>
       </Container>
-    </nav>
+    </div>
   );
 }
 

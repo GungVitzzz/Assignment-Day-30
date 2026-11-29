@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -16,21 +17,17 @@ function CatalogHeader() {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="#">Home</BreadcrumbLink>
+              <BreadcrumbLink render={<Link to="/" />}>Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="#">Furniture</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Living Room Table</BreadcrumbPage>
+              <BreadcrumbPage>Catalog</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
 
         <h1 className="text-[clamp(1.5rem,4vw,1.875rem)] font-bold tracking-tight">
-          Living Room Table
+          Product catalog
         </h1>
       </Container>
     </header>
