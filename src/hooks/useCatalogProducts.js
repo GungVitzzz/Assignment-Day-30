@@ -1,103 +1,80 @@
 import { useEffect, useState } from "react";
+import { fetchJson } from "@/lib/fetchJson";
 import { isProduct } from "@/lib/isProduct";
 
 const productsUrl = "https://fakestoreapi.com/products";
+const categoriesUrl = `${productsUrl}/categories`;
 
 function useCatalogProducts() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [savingProduct, setSavingProduct] = useState(false);
-  const [isDeletingProduct, setIsDeletingProduct] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [mutationError, setMutationError] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
-    const productsRequest = fetch(productsUrl, {
-      signal: controller.signal
-    }).then((response) => {
-      if (!response.ok) {
-        throw new Error("Failed to fetch products.");
-      }
-      return response.json();
-    });
-    const categoriesRequest = fetch(`${productsUrl}/categories`, {
-      signal: controller.signal
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch product categories.");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        if (controller.signal.aborted) {
-          return;
-        }
+    const { signal } = controller;
+
+    async function load() {
+      try {
+        const [productData, categoryData] = await Promise.all([
+          fetchJson(productsUrl, { signal }, "Failed to fetch products."),
+          fetchJson(
+            categoriesUrl,
+            { signal },
+            "Failed to fetch product categories."
+          )
+        ]);
+        if (signal.aborted) return;
 
         if (
-          !Array.isArray(data) ||
-          !data.every((category) => typeof category === "string")
+          !Array.isArray(categoryData) ||
+          !categoryData.every((category) => typeof category === "string")
         ) {
           throw new Error("Invalid category data.");
         }
-        setCategories(data);
-      });
+        setCategories(categoryData);
 
-    Promise.all([productsRequest, categoriesRequest])
-      .then(([data]) => {
-        if (controller.signal.aborted) {
-          return;
-        }
-
-        if (!Array.isArray(data) || data.length === 0) {
+        if (!Array.isArray(productData) || productData.length === 0) {
           throw new Error("Product data is unavailable.");
         }
-
-        if (!data.every(isProduct)) {
+        if (!productData.every(isProduct)) {
           throw new Error("Invalid product data.");
         }
-
-        setProducts(data);
-      })
-      .catch((error) => {
-        if (controller.signal.aborted) {
-          return;
-        }
+        setProducts(productData);
+      } catch (error) {
+        if (signal.aborted) return;
 
         console.error("Failed to fetch data:", error);
         setError("Failed to load catalog. Please try again.");
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      });
+      } finally {
+        if (!signal.aborted) setLoading(false);
+      }
+    }
 
+    load();
     return () => controller.abort();
   }, []);
 
   const saveProduct = async (product, values) => {
-    setSavingProduct(true);
+    setIsSaving(true);
     setMutationError(null);
 
     try {
       const isEditing = product !== null;
-      const response = await fetch(
+      const savedData = await fetchJson(
         isEditing ? `${productsUrl}/${product.id}` : productsUrl,
         {
           method: isEditing ? "PUT" : "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(values)
-        }
+        },
+        "Failed to save product."
       );
 
-      if (!response.ok) {
-        throw new Error("Failed to save product.");
-      }
-
-      const savedData = await response.json();
       const savedProduct = {
         ...(isEditing ? product : {}),
         ...values,
@@ -109,42 +86,45 @@ function useCatalogProducts() {
         throw new Error("Invalid product response data.");
       }
 
-      const nextProducts = isEditing
-        ? products.map((item) => (item.id === product.id ? savedProduct : item))
-        : [savedProduct, ...products];
-      setProducts(nextProducts);
+      setProducts((current) =>
+        isEditing
+          ? current.map((item) =>
+              item.id === product.id ? savedProduct : item
+            )
+          : [savedProduct, ...current]
+      );
       return true;
     } catch (error) {
       console.error("Failed to save product:", error);
       setMutationError("Failed to save product. Please try again.");
       return false;
     } finally {
-      setSavingProduct(false);
+      setIsSaving(false);
     }
   };
 
   const deleteProduct = async (product) => {
-    setIsDeletingProduct(true);
+    setIsDeleting(true);
     setMutationError(null);
 
     try {
       const response = await fetch(`${productsUrl}/${product.id}`, {
         method: "DELETE"
       });
-
       if (!response.ok) {
         throw new Error("Failed to delete product.");
       }
 
-      const nextProducts = products.filter((item) => item.id !== product.id);
-      setProducts(nextProducts);
+      setProducts((current) =>
+        current.filter((item) => item.id !== product.id)
+      );
       return true;
     } catch (error) {
       console.error("Failed to delete product:", error);
       setMutationError("Failed to delete product. Please try again.");
       return false;
     } finally {
-      setIsDeletingProduct(false);
+      setIsDeleting(false);
     }
   };
 
@@ -155,8 +135,8 @@ function useCatalogProducts() {
     categories,
     loading,
     error,
-    savingProduct,
-    isDeletingProduct,
+    isSaving,
+    isDeleting,
     mutationError,
     clearMutationError,
     saveProduct,

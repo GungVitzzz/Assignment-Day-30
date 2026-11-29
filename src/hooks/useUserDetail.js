@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { fetchJson } from "@/lib/fetchJson";
 import { isUser } from "@/lib/isUser";
 
 function useUserDetail(id, token) {
@@ -7,29 +8,24 @@ function useUserDetail(id, token) {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch(`https://fakestoreapi.com/users/${id}`, {
-      headers: { Authorization: `Bearer ${token}` },
-      signal: controller.signal
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch user details.");
-        }
-        return response.json();
-      })
+    fetchJson(
+      `https://fakestoreapi.com/users/${id}`,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+        signal: controller.signal
+      },
+      "Failed to fetch user details."
+    )
       .then((user) => {
+        if (controller.signal.aborted) return;
         if (!isUser(user)) {
           throw new Error("Invalid user data.");
         }
 
-        if (!controller.signal.aborted) {
-          setResult({ id, user, error: null });
-        }
+        setResult({ id, user, error: null });
       })
       .catch((error) => {
-        if (controller.signal.aborted) {
-          return;
-        }
+        if (controller.signal.aborted) return;
 
         console.error("Failed to load user details:", error);
         setResult({
@@ -42,11 +38,14 @@ function useUserDetail(id, token) {
     return () => controller.abort();
   }, [id, token]);
 
-  const loading = result.id !== id;
-  const error = loading ? null : result.error;
-  const user = loading || error ? null : result.user;
+  // A result for a different id is stale, so treat it as still loading.
+  const isCurrent = result.id === id;
 
-  return { loading, error, user };
+  return {
+    loading: !isCurrent,
+    error: isCurrent ? result.error : null,
+    user: isCurrent ? result.user : null
+  };
 }
 
 export default useUserDetail;

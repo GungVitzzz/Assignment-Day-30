@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { fetchJson } from "@/lib/fetchJson";
 import { isUser } from "@/lib/isUser";
 
 const usersUrl = "https://fakestoreapi.com/users";
@@ -12,38 +13,32 @@ function useUserList(token) {
 
   useEffect(() => {
     const controller = new AbortController();
+    const { signal } = controller;
 
-    fetch(usersUrl, {
-      headers: { Authorization: `Bearer ${token}` },
-      signal: controller.signal
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch user list.");
-        }
-        return response.json();
-      })
-      .then((data) => {
+    async function load() {
+      try {
+        const data = await fetchJson(
+          usersUrl,
+          { headers: { Authorization: `Bearer ${token}` }, signal },
+          "Failed to fetch user list."
+        );
+        if (signal.aborted) return;
+
         if (!Array.isArray(data) || !data.every(isUser)) {
           throw new Error("Invalid user data.");
         }
-
         setUsers(data);
-      })
-      .catch((error) => {
-        if (controller.signal.aborted) {
-          return;
-        }
+      } catch (error) {
+        if (signal.aborted) return;
 
-        console.error("Failed to load user:", error);
+        console.error("Failed to load users:", error);
         setError("Failed to load user list. Please log in again.");
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      });
+      } finally {
+        if (!signal.aborted) setLoading(false);
+      }
+    }
 
+    load();
     return () => controller.abort();
   }, [token]);
 

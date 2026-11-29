@@ -16,8 +16,8 @@ function CatalogSection() {
     categories,
     loading,
     error,
-    savingProduct,
-    isDeletingProduct,
+    isSaving,
+    isDeleting,
     mutationError,
     clearMutationError,
     saveProduct,
@@ -38,7 +38,7 @@ function CatalogSection() {
     clearSelectedCategories
   } = useCatalogFilters(products);
 
-  const busy = savingProduct || isDeletingProduct;
+  const busy = isSaving || isDeleting;
 
   const closeProductForm = () => {
     setShowProductForm(false);
@@ -89,7 +89,7 @@ function CatalogSection() {
             key={editingProduct?.id ?? "new-product"}
             product={editingProduct}
             categories={categories}
-            saving={savingProduct}
+            saving={isSaving}
             onSubmit={handleSave}
             onCancel={closeProductForm}
           />

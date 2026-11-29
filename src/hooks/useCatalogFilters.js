@@ -15,13 +15,13 @@ function getPriceBounds(products) {
 function useCatalogFilters(products) {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedCategories, setSelectedCategories] = useState([]);
-  const [rangeFilter, setRangeFilter] = useState(() => ({
-    products,
-    range: getPriceBounds(products)
-  }));
+  // The chosen range belongs to the products array it was set on, so it
+  // falls back to the full bounds whenever the product list changes.
+  const [rangeFilter, setRangeFilter] = useState(null);
+
   const priceBounds = getPriceBounds(products);
   const range =
-    rangeFilter.products === products ? rangeFilter.range : priceBounds;
+    rangeFilter?.products === products ? rangeFilter.range : priceBounds;
 
   const toggleCategory = (category) => {
     setCurrentPage(1);
@@ -36,6 +36,9 @@ function useCatalogFilters(products) {
     setRangeFilter({ products, range: nextRange });
     setCurrentPage(1);
   };
+
+  const resetPage = () => setCurrentPage(1);
+  const clearSelectedCategories = () => setSelectedCategories([]);
 
   const filteredProducts = products.filter(
     (item) =>
@@ -61,8 +64,8 @@ function useCatalogFilters(products) {
     filteredProducts,
     totalPages,
     paginatedProducts,
-    resetPage: () => setCurrentPage(1),
-    clearSelectedCategories: () => setSelectedCategories([])
+    resetPage,
+    clearSelectedCategories
   };
 }
 
