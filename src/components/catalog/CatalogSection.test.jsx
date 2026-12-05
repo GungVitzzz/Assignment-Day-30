@@ -12,6 +12,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import CatalogSection from "./CatalogSection";
 
+vi.mock("@/context/useAuth", () => ({
+  useAuth: () => ({ isAdmin: true })
+}));
+
 const productsUrl = "https://fakestoreapi.com/products";
 const categoriesUrl = `${productsUrl}/categories`;
 const initialProduct = {
@@ -56,6 +60,15 @@ describe("CatalogSection", () => {
 
         if (url === productsUrl && method === "GET") {
           return jsonResponse([initialProduct, ...otherProducts]);
+        }
+        const categoryPrefix = `${productsUrl}/category/`;
+        if (url.startsWith(categoryPrefix) && method === "GET") {
+          const category = decodeURIComponent(url.slice(categoryPrefix.length));
+          return jsonResponse(
+            [initialProduct, ...otherProducts].filter(
+              (product) => product.category === category
+            )
+          );
         }
         if (url === categoriesUrl && method === "GET") {
           return jsonResponse(["electronics", "home"]);

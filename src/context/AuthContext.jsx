@@ -14,7 +14,7 @@ function readSession() {
       return saved;
     }
   } catch {
-    // Data di storage rusak: anggap belum login.
+    // Treat invalid session data as logged out.
   }
   return null;
 }
