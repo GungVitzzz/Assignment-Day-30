@@ -1,18 +1,20 @@
 import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Container from "@/components/layout/Container";
 import { useAuth } from "@/context/useAuth";
 import { style } from "@/data/styles";
 
-function LoginPage() {
-  const { login } = useAuth();
-  const location = useLocation();
-  const navigate = useNavigate();
+export default function LoginPage() {
+  const { token, login } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
+
+  if (token) {
+    return <Navigate to="/" replace />;
+  }
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -21,10 +23,8 @@ function LoginPage() {
 
     try {
       await login({ username, password });
-      navigate(location.state?.from?.pathname ?? "/users", { replace: true });
     } catch (err) {
       setError(err.message || "Failed to log in. Please try again.");
-    } finally {
       setSubmitting(false);
     }
   };
@@ -34,9 +34,6 @@ function LoginPage() {
       <section className="mx-auto w-full max-w-md space-y-6 rounded-xl border border-border bg-card p-6">
         <div className="space-y-2">
           <h1 className="text-2xl font-semibold tracking-tight">Log in</h1>
-          <p className="text-sm text-muted-foreground">
-            Log in to view the user list and details.
-          </p>
         </div>
         {error && <p role="alert">{error}</p>}
         <form className="space-y-4" onSubmit={handleSubmit}>
@@ -67,12 +64,7 @@ function LoginPage() {
             {submitting ? "Processing..." : "Log in"}
           </Button>
         </form>
-        <Link to="/" className="text-sm text-muted-foreground hover:underline">
-          Back to catalog
-        </Link>
       </section>
     </Container>
   );
 }
-
-export default LoginPage;

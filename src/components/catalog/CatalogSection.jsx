@@ -7,11 +7,14 @@ import Container from "../layout/Container";
 import { Button } from "@/components/ui/button";
 import useCatalogProducts from "@/hooks/useCatalogProducts";
 import useCatalogFilters from "@/hooks/useCatalogFilters";
+import { useAuth } from "@/context/useAuth";
 
 function CatalogSection() {
   const [showProductForm, setShowProductForm] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
   const [selectedCategories, setSelectedCategories] = useState([]);
+
+  const { isAdmin } = useAuth();
 
   const {
     products,
@@ -59,12 +62,14 @@ function CatalogSection() {
   };
 
   const openProductForm = (product = null) => {
+    if (!isAdmin) return;
     setEditingProduct(product);
     clearMutationError();
     setShowProductForm(true);
   };
 
   const handleSave = async (values) => {
+    if (!isAdmin) return;
     const saved = await saveProduct(editingProduct, values);
     if (!saved) return;
 
@@ -73,6 +78,7 @@ function CatalogSection() {
   };
 
   const handleDelete = async (product) => {
+    if (!isAdmin) return;
     if (!window.confirm(`Delete product "${product.title}"?`)) return;
 
     if (await deleteProduct(product)) resetPage();
@@ -86,17 +92,19 @@ function CatalogSection() {
   } else {
     content = (
       <div className="min-w-0 flex-[3_1_30rem] space-y-6">
-        <div className="flex justify-end">
-          <Button
-            type="button"
-            onClick={() => openProductForm()}
-            disabled={busy}
-          >
-            Add product
-          </Button>
-        </div>
+        {isAdmin && (
+          <div className="flex justify-end">
+            <Button
+              type="button"
+              onClick={() => openProductForm()}
+              disabled={busy}
+            >
+              Add product
+            </Button>
+          </div>
+        )}
         {mutationError && <p role="alert">{mutationError}</p>}
-        {showProductForm && (
+        {isAdmin && showProductForm && (
           <ProductForm
             key={editingProduct?.id ?? "new-product"}
             product={editingProduct}
@@ -115,6 +123,7 @@ function CatalogSection() {
               onEdit={openProductForm}
               onDelete={handleDelete}
               disabled={busy}
+              canManage={isAdmin}
             />
             <Pagination
               currentPage={currentPage}

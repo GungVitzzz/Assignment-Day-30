@@ -13,7 +13,7 @@ function getProductUrls(selectedCategories) {
   );
 }
 
-function useCatalogProducts(selectedCategories) {
+export default function useCatalogProducts(selectedCategories) {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -178,5 +178,3 @@ function useCatalogProducts(selectedCategories) {
     deleteProduct
   };
 }
-
-export default useCatalogProducts;

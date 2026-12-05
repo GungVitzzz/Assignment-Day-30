@@ -14,8 +14,6 @@ function getPriceBounds(products) {
 
 function useCatalogFilters(products) {
   const [currentPage, setCurrentPage] = useState(1);
-  // The chosen range belongs to the products array it was set on, so it
-  // falls back to the full bounds whenever the product list changes.
   const [rangeFilter, setRangeFilter] = useState(null);
 
   const priceBounds = getPriceBounds(products);

@@ -40,9 +40,6 @@ function UserListPage() {
     <Container className="space-y-6 py-8">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">User list</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Marketplace users fetched from the Fake Store API.
-        </p>
       </div>
       {content}
     </Container>

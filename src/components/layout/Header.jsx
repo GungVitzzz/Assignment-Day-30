@@ -5,8 +5,8 @@ import { Link } from "react-router-dom";
 import { useAuth } from "@/context/useAuth";
 import Container from "./Container";
 
-function Header() {
-  const { token, logout } = useAuth();
+export default function Header() {
+  const { token, username, isAdmin, logout } = useAuth();
 
   return (
     <header>
@@ -30,9 +30,14 @@ function Header() {
           </div>
           {token ? (
             <>
-              <Link to="/users" className="font-semibold hover:underline">
-                Users
-              </Link>
+              <span className="font-semibold">
+                Hi, {username} ({isAdmin ? "Admin" : "User"})
+              </span>
+              {isAdmin && (
+                <Link to="/users" className="font-semibold hover:underline">
+                  Users
+                </Link>
+              )}
               <Button type="button" variant="outline" onClick={logout}>
                 Log out
               </Button>
@@ -47,5 +52,3 @@ function Header() {
     </header>
   );
 }
-
-export default Header;

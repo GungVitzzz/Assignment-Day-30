@@ -7,7 +7,7 @@ import UserListPage from "./pages/UserListPage";
 import UserDetailPage from "./pages/UserDetailPage";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 function App() {
   return (
@@ -20,13 +20,27 @@ function App() {
 
           <main>
             <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/products/:id" element={<ProductDetailPage />} />
+              <Route
+                path="/"
+                element={
+                  <ProtectedRoute>
+                    <HomePage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/products/:id"
+                element={
+                  <ProtectedRoute>
+                    <ProductDetailPage />
+                  </ProtectedRoute>
+                }
+              />
               <Route path="/login" element={<LoginPage />} />
               <Route
                 path="/users"
                 element={
-                  <ProtectedRoute>
+                  <ProtectedRoute adminOnly>
                     <UserListPage />
                   </ProtectedRoute>
                 }
@@ -34,11 +48,12 @@ function App() {
               <Route
                 path="/users/:id"
                 element={
-                  <ProtectedRoute>
+                  <ProtectedRoute adminOnly>
                     <UserDetailPage />
                   </ProtectedRoute>
                 }
               />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
 

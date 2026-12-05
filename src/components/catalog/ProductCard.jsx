@@ -2,7 +2,13 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/formatPrice";
 
-function ProductCard({ item, onEdit, onDelete, disabled }) {
+export default function ProductCard({
+  item,
+  onEdit,
+  onDelete,
+  disabled,
+  canManage
+}) {
   return (
     <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
       <Link to={`/products/${item.id}`} className="flex flex-1 flex-col">
@@ -21,26 +27,26 @@ function ProductCard({ item, onEdit, onDelete, disabled }) {
           <p className="font-semibold">{formatPrice(item.price)}</p>
         </div>
       </Link>
-      <div className="flex gap-2 px-4 pb-4">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => onEdit(item)}
-          disabled={disabled}
-        >
-          Edit
-        </Button>
-        <Button
-          type="button"
-          variant="destructive"
-          onClick={() => onDelete(item)}
-          disabled={disabled}
-        >
-          Delete
-        </Button>
-      </div>
+      {canManage && (
+        <div className="flex gap-2 px-4 pb-4">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => onEdit(item)}
+            disabled={disabled}
+          >
+            Edit
+          </Button>
+          <Button
+            type="button"
+            variant="destructive"
+            onClick={() => onDelete(item)}
+            disabled={disabled}
+          >
+            Delete
+          </Button>
+        </div>
+      )}
     </article>
   );
 }
-
-export default ProductCard;

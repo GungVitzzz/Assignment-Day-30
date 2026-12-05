@@ -39,7 +39,6 @@ function useProductDetail(id) {
     return () => controller.abort();
   }, [id]);
 
-  // A result for a different id is stale, so treat it as still loading.
   const isCurrent = result.id === id;
 
   return {

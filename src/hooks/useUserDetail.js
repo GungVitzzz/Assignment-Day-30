@@ -38,7 +38,6 @@ function useUserDetail(id, token) {
     return () => controller.abort();
   }, [id, token]);
 
-  // A result for a different id is stale, so treat it as still loading.
   const isCurrent = result.id === id;
 
   return {

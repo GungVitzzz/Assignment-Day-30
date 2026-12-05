@@ -1,12 +1,26 @@
 import { useState } from "react";
 import { AuthContext } from "./auth-context";
+import { adminUsernames } from "@/data/roles";
 
-const tokenStorageKey = "marketplace-auth-token";
+const storageKey = "marketplace-auth";
+
+function readSession() {
+  try {
+    const saved = JSON.parse(window.sessionStorage.getItem(storageKey));
+    if (
+      typeof saved?.token === "string" &&
+      typeof saved?.username === "string"
+    ) {
+      return saved;
+    }
+  } catch {
+    // Data di storage rusak: anggap belum login.
+  }
+  return null;
+}
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(() =>
-    window.sessionStorage.getItem(tokenStorageKey)
-  );
+  const [session, setSession] = useState(readSession);
 
   const login = async ({ username, password }) => {
     const response = await fetch("https://fakestoreapi.com/auth/login", {
@@ -25,18 +39,23 @@ export function AuthProvider({ children }) {
       throw new Error("Login response does not contain a valid token.");
     }
 
-    window.sessionStorage.setItem(tokenStorageKey, newToken);
-    setToken(newToken);
+    const newSession = { token: newToken, username };
+    window.sessionStorage.setItem(storageKey, JSON.stringify(newSession));
+    setSession(newSession);
   };
 
   const logout = () => {
-    window.sessionStorage.removeItem(tokenStorageKey);
-    setToken(null);
+    window.sessionStorage.removeItem(storageKey);
+    setSession(null);
   };
 
-  return (
-    <AuthContext.Provider value={{ token, login, logout }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  const value = {
+    token: session?.token ?? null,
+    username: session?.username ?? null,
+    isAdmin: adminUsernames.includes(session?.username),
+    login,
+    logout
+  };
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
