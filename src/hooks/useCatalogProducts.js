@@ -5,7 +5,15 @@ import { isProduct } from "@/lib/isProduct";
 const productsUrl = "https://fakestoreapi.com/products";
 const categoriesUrl = `${productsUrl}/categories`;
 
-function useCatalogProducts() {
+function getProductUrls(selectedCategories) {
+  if (selectedCategories.length === 0) return [productsUrl];
+
+  return selectedCategories.map(
+    (category) => `${productsUrl}/category/${encodeURIComponent(category)}`
+  );
+}
+
+function useCatalogProducts(selectedCategories) {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -15,20 +23,55 @@ function useCatalogProducts() {
   const [mutationError, setMutationError] = useState(null);
 
   useEffect(() => {
-    const controller = new AbortController();
-    const { signal } = controller;
+    let ignore = false;
 
-    async function load() {
+    async function loadProducts() {
+      setLoading(true);
+      setError(null);
+
       try {
-        const [productData, categoryData] = await Promise.all([
-          fetchJson(productsUrl, { signal }, "Failed to fetch products."),
-          fetchJson(
-            categoriesUrl,
-            { signal },
-            "Failed to fetch product categories."
-          )
-        ]);
-        if (signal.aborted) return;
+        const urls = getProductUrls(selectedCategories);
+
+        const results = await Promise.all(
+          urls.map((url) => fetchJson(url, {}, "Failed to fetch products."))
+        );
+        if (ignore) return;
+
+        const productData = results.flat();
+        if (productData.length === 0) {
+          throw new Error("Product data is unavailable.");
+        }
+        if (!productData.every(isProduct)) {
+          throw new Error("Invalid product data.");
+        }
+        setProducts(productData);
+      } catch (error) {
+        if (ignore) return;
+
+        console.error("Failed to fetch products:", error);
+        setError("Failed to load catalog. Please try again.");
+      } finally {
+        if (!ignore) setLoading(false);
+      }
+    }
+
+    loadProducts();
+    return () => {
+      ignore = true;
+    };
+  }, [selectedCategories]);
+
+  useEffect(() => {
+    let ignore = false;
+
+    async function loadCategories() {
+      try {
+        const categoryData = await fetchJson(
+          categoriesUrl,
+          {},
+          "Failed to fetch product categories."
+        );
+        if (ignore) return;
 
         if (
           !Array.isArray(categoryData) ||
@@ -37,26 +80,18 @@ function useCatalogProducts() {
           throw new Error("Invalid category data.");
         }
         setCategories(categoryData);
-
-        if (!Array.isArray(productData) || productData.length === 0) {
-          throw new Error("Product data is unavailable.");
-        }
-        if (!productData.every(isProduct)) {
-          throw new Error("Invalid product data.");
-        }
-        setProducts(productData);
       } catch (error) {
-        if (signal.aborted) return;
+        if (ignore) return;
 
-        console.error("Failed to fetch data:", error);
+        console.error("Failed to fetch categories:", error);
         setError("Failed to load catalog. Please try again.");
-      } finally {
-        if (!signal.aborted) setLoading(false);
       }
     }
 
-    load();
-    return () => controller.abort();
+    loadCategories();
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const saveProduct = async (product, values) => {

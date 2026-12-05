@@ -11,6 +11,8 @@ import useCatalogFilters from "@/hooks/useCatalogFilters";
 function CatalogSection() {
   const [showProductForm, setShowProductForm] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
+  const [selectedCategories, setSelectedCategories] = useState([]);
+
   const {
     products,
     categories,
@@ -22,23 +24,34 @@ function CatalogSection() {
     clearMutationError,
     saveProduct,
     deleteProduct
-  } = useCatalogProducts();
+  } = useCatalogProducts(selectedCategories);
   const {
     currentPage,
     setCurrentPage,
-    selectedCategories,
     range,
     priceBounds,
-    toggleCategory,
     updateRange,
     filteredProducts,
     totalPages,
     paginatedProducts,
-    resetPage,
-    clearSelectedCategories
+    resetPage
   } = useCatalogFilters(products);
 
   const busy = isSaving || isDeleting;
+
+  const handleCategoryChange = (category) => {
+    toggleCategory(category);
+    resetPage();
+  };
+
+  const toggleCategory = (category) => {
+    setCurrentPage(1);
+    setSelectedCategories((categories) =>
+      categories.includes(category)
+        ? categories.filter((item) => item !== category)
+        : [...categories, category]
+    );
+  };
 
   const closeProductForm = () => {
     setShowProductForm(false);
@@ -56,7 +69,6 @@ function CatalogSection() {
     if (!saved) return;
 
     resetPage();
-    if (!editingProduct) clearSelectedCategories();
     closeProductForm();
   };
 
@@ -124,7 +136,7 @@ function CatalogSection() {
           priceBounds={priceBounds}
           categories={categories}
           selectedCategories={selectedCategories}
-          toggleCategory={toggleCategory}
+          toggleCategory={handleCategoryChange}
         />
         {content}
       </Container>

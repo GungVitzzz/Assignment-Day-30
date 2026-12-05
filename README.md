@@ -53,7 +53,7 @@ src/
 ├── components/
 │   ├── auth/              ProtectedRoute
 │   ├── catalog/           Katalog, filter, form, kartu, dan pagination
-│   ├── layout/            Header, navbar, footer, dan container
+│   ├── layout/            Header, footer, dan container
 │   ├── ui/                Komponen UI
 │   └── users/             Grid pengguna
 ├── context/               Context autentikasi

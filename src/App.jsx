@@ -1,5 +1,4 @@
 import Header from "./components/layout/Header";
-import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import HomePage from "./pages/HomePage";
 import ProductDetailPage from "./pages/ProductDetailPage";
@@ -17,7 +16,6 @@ function App() {
         <div>
           <div className="border-b border-border bg-background">
             <Header />
-            <Navbar />
           </div>
 
           <main>

@@ -11,12 +11,3 @@ export const userProfile = {
   avatarAlt: "user profile picture",
   href: "#"
 };
-
-export const categories = [
-  "Chair",
-  "Table",
-  "Sofa",
-  "Dining",
-  "Bed",
-  "Interior"
-];
