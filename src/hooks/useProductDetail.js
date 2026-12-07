@@ -10,15 +10,15 @@ function useProductDetail(id) {
   });
 
   useEffect(() => {
-    const controller = new AbortController();
+    let ignore = false;
 
     fetchJson(
       `https://fakestoreapi.com/products/${id}`,
-      { signal: controller.signal },
+      undefined,
       "Failed to fetch product data."
     )
       .then((data) => {
-        if (controller.signal.aborted) return;
+        if (ignore) return;
         if (!isProduct(data)) {
           throw new Error("Invalid product data.");
         }
@@ -26,7 +26,7 @@ function useProductDetail(id) {
         setResult({ id, product: data, error: null });
       })
       .catch((error) => {
-        if (controller.signal.aborted) return;
+        if (ignore) return;
 
         console.error("Failed to fetch product data:", error);
         setResult({
@@ -36,7 +36,9 @@ function useProductDetail(id) {
         });
       });
 
-    return () => controller.abort();
+    return () => {
+      ignore = true;
+    };
   }, [id]);
 
   const isCurrent = result.id === id;

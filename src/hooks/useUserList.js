@@ -12,34 +12,35 @@ function useUserList(token) {
   const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
-    const controller = new AbortController();
-    const { signal } = controller;
+    let ignore = false;
 
     async function load() {
       try {
         const data = await fetchJson(
           usersUrl,
-          { headers: { Authorization: `Bearer ${token}` }, signal },
+          { headers: { Authorization: `Bearer ${token}` } },
           "Failed to fetch user list."
         );
-        if (signal.aborted) return;
+        if (ignore) return;
 
         if (!Array.isArray(data) || !data.every(isUser)) {
           throw new Error("Invalid user data.");
         }
         setUsers(data);
       } catch (error) {
-        if (signal.aborted) return;
+        if (ignore) return;
 
         console.error("Failed to load users:", error);
         setError("Failed to load user list. Please log in again.");
       } finally {
-        if (!signal.aborted) setLoading(false);
+        if (!ignore) setLoading(false);
       }
     }
 
     load();
-    return () => controller.abort();
+    return () => {
+      ignore = true;
+    };
   }, [token]);
 
   const totalPages = Math.ceil(users.length / usersPerPage);

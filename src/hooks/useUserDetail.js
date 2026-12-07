@@ -6,18 +6,15 @@ function useUserDetail(id, token) {
   const [result, setResult] = useState({ id: null, user: null, error: null });
 
   useEffect(() => {
-    const controller = new AbortController();
+    let ignore = false;
 
     fetchJson(
       `https://fakestoreapi.com/users/${id}`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-        signal: controller.signal
-      },
+      { headers: { Authorization: `Bearer ${token}` } },
       "Failed to fetch user details."
     )
       .then((user) => {
-        if (controller.signal.aborted) return;
+        if (ignore) return;
         if (!isUser(user)) {
           throw new Error("Invalid user data.");
         }
@@ -25,7 +22,7 @@ function useUserDetail(id, token) {
         setResult({ id, user, error: null });
       })
       .catch((error) => {
-        if (controller.signal.aborted) return;
+        if (ignore) return;
 
         console.error("Failed to load user details:", error);
         setResult({
@@ -35,7 +32,9 @@ function useUserDetail(id, token) {
         });
       });
 
-    return () => controller.abort();
+    return () => {
+      ignore = true;
+    };
   }, [id, token]);
 
   const isCurrent = result.id === id;

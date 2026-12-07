@@ -89,5 +89,4 @@ Buka URL yang ditampilkan Vite, biasanya `http://localhost:5173`.
 
 - Fake Store API adalah API latihan. Perubahan dari request `POST`, `PUT`, dan `DELETE` tidak disimpan permanen oleh server; katalog diperbarui di state aplikasi dan akan kembali ke data API setelah halaman dimuat ulang.
 - Filter harga berjalan di browser setelah produk dimuat; perubahan kategori memuat produk dari endpoint kategori API.
-- Request yang berstatus `(canceled)` saat development dapat terjadi karena React `StrictMode` menjalankan ulang effect untuk mendeteksi masalah lifecycle.
 - Commit chore: initial commit from marketplace layout, feat: add product detail page dan added: README.md file merupakan kata-kata commit dari saran AI
