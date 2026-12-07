@@ -24,7 +24,6 @@ Mini Project **Full Stack Web Development – React** (Case Study: Marketplace).
 | React Router 7                   | Routing halaman                |
 | `@base-ui/react`                 | Primitive untuk komponen UI    |
 | `class-variance-authority`, `cn` | Variasi dan penggabungan class |
-| Vitest, Testing Library, jsdom   | Test komponen dan perilaku     |
 | ESLint                           | Pemeriksaan kode               |
 
 ## Sumber Data API
@@ -82,7 +81,6 @@ Buka URL yang ditampilkan Vite, biasanya `http://localhost:5173`.
 | Perintah          | Fungsi                                    |
 | ----------------- | ----------------------------------------- |
 | `npm run dev`     | Menjalankan development server            |
-| `npm test`        | Menjalankan test dengan Vitest            |
 | `npm run lint`    | Memeriksa kode dengan ESLint              |
 | `npm run build`   | Membuat build production di `dist/`       |
 | `npm run preview` | Menjalankan build production secara lokal |

@@ -14,7 +14,7 @@ function readSession() {
       return saved;
     }
   } catch {
-    // Treat invalid session data as logged out.
+    // Invalid session so the user is logged out.
   }
   return null;
 }
