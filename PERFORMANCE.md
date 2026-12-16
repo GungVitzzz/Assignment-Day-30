@@ -27,6 +27,17 @@
 
 ## Masalah yang ditemukan
 
+## Masalah yang ditemukan
+
+| Item                             | Keterangan                                                                          |
+| -------------------------------- | ----------------------------------------------------------------------------------- |
+| Metrik target                    | LCP, median 11,6 s                                                                  |
+| Elemen LCP                       | img.aspect-square.w-full.bg-card.object-contain p-4                                 |
+| Bukti                            | Improve image delivery: hemat 2.266 KiB. Penyebab utama adalah element img          |
+| Tahap terbesar di LCP breakdown: | Element Render Delay (11,140 ms)                                                    |
+| Penyebab                         | Gambar produk yang sudah selesai diunduh tertahan sampai akhirnya tampil di browser |
+| Dampak                           | layar kosong dalam waktu yang lama walaupun koneksi internet pengguna bagus         |
+
 ## Perbaikan yang diterapkan
 
 ## Hasil audit akhir
