@@ -16,6 +16,8 @@ export default function Header() {
             src={brandLogo.src}
             alt={brandLogo.alt}
             className="h-10 w-auto"
+            width="40"
+            height="40"
           />
           <p className="text-2xl font-bold">{brandLogo.name}</p>
         </Link>

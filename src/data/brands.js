@@ -1,5 +1,5 @@
 export const brandLogo = {
-  src: "/asset/brand-logo.png",
+  src: "/asset/brand-logo.webp",
   alt: "brand logo",
   name: "Vivadium"
 };

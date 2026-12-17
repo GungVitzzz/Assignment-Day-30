@@ -30,6 +30,8 @@ function Footer() {
                 src={brandLogo.src}
                 alt={brandLogo.alt}
                 className="h-11.25 w-auto shrink-0"
+                width="40"
+                height="40"
               />
             </Link>
           </div>
