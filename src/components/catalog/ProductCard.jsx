@@ -14,12 +14,20 @@ export default function ProductCard({
     <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
       <Link to={`/products/${item.id}`} className="flex flex-1 flex-col">
         <img
-          src={item.image}
+          src={`/images/products/${item.id}.webp`}
           alt={item.title}
+          width={400}
+          height={400}
           className="aspect-square w-full bg-card object-contain p-4"
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}
           decoding="async"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            if (item.image) {
+              e.currentTarget.src = item.image;
+            }
+          }}
         />
 
         <div className="flex flex-col gap-4 p-4">
