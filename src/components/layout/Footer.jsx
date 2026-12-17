@@ -29,9 +29,9 @@ function Footer() {
               <img
                 src={brandLogo.src}
                 alt={brandLogo.alt}
-                className="h-11.25 w-auto shrink-0"
-                width="40"
-                height="40"
+                className="size-11.25 shrink-0 object-contain"
+                width={45}
+                height={45}
               />
             </Link>
           </div>

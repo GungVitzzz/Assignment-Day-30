@@ -18,7 +18,7 @@ function App() {
             <Header />
           </div>
 
-          <main>
+          <main className="min-h-screen">
             <Routes>
               <Route
                 path="/"
