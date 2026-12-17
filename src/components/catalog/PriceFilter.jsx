@@ -13,6 +13,9 @@ function PriceFilter({ range, setRange, priceBounds }) {
         min={priceBounds[0]}
         max={priceBounds[1]}
         step={priceRange.step}
+        getAriaLabel={(index) =>
+          index === 0 ? "Harga minimum" : "Harga maksimum"
+        }
       />
 
       <div className="flex justify-between text-sm font-normal">
