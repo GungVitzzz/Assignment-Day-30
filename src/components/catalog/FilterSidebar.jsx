@@ -12,6 +12,7 @@ function CategoryFilter({ categories, selectedCategories, toggleCategory }) {
           <div key={category} className="flex gap-x-3">
             <Checkbox
               id={category}
+              aria-label={category}
               onCheckedChange={() => toggleCategory(category)}
               checked={selectedCategories.includes(category)}
             />
