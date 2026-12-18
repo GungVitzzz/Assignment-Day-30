@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import FilterSidebar from "./FilterSidebar";
 import ProductGrid from "./ProductGrid";
 import Pagination from "./Pagination";
-import ProductForm from "./ProductForm";
+const ProductForm = lazy(() => import("./ProductForm"));
 import Container from "../layout/Container";
 import { Button } from "@/components/ui/button";
 import useCatalogProducts from "@/hooks/useCatalogProducts";
@@ -105,14 +105,16 @@ function CatalogSection() {
         )}
         {mutationError && <p role="alert">{mutationError}</p>}
         {isAdmin && showProductForm && (
-          <ProductForm
-            key={editingProduct?.id ?? "new-product"}
-            product={editingProduct}
-            categories={categories}
-            saving={isSaving}
-            onSubmit={handleSave}
-            onCancel={closeProductForm}
-          />
+          <Suspense fallback={<p role="status">Loading form...</p>}>
+            <ProductForm
+              key={editingProduct?.id ?? "new-product"}
+              product={editingProduct}
+              categories={categories}
+              saving={isSaving}
+              onSubmit={handleSave}
+              onCancel={closeProductForm}
+            />
+          </Suspense>
         )}
         {filteredProducts.length === 0 ? (
           <p role="status">No products match the filters.</p>

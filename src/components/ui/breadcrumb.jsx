@@ -1,5 +1,4 @@
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import { cloneElement, isValidElement } from "react";
 import { cn } from "cn";
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react";
 
@@ -37,20 +36,26 @@ function BreadcrumbItem({ className, ...props }) {
   );
 }
 
-function BreadcrumbLink({ className, render, ...props }) {
-  return useRender({
-    defaultTagName: "a",
-    props: mergeProps(
-      {
-        className: cn("transition-colors hover:text-foreground", className)
-      },
-      props
-    ),
-    render,
-    state: {
-      slot: "breadcrumb-link"
-    }
-  });
+function BreadcrumbLink({ className, render, children, ...props }) {
+  const linkClassName = cn(
+    "transition-colors hover:text-foreground",
+    className
+  );
+
+  if (isValidElement(render)) {
+    return cloneElement(render, {
+      "data-slot": "breadcrumb-link",
+      ...props,
+      className: cn(linkClassName, render.props.className),
+      children: children ?? render.props.children
+    });
+  }
+
+  return (
+    <a data-slot="breadcrumb-link" className={linkClassName} {...props}>
+      {children}
+    </a>
+  );
 }
 
 function BreadcrumbPage({ className, ...props }) {
