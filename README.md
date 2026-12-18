@@ -90,3 +90,10 @@ Buka URL yang ditampilkan Vite, biasanya `http://localhost:5173`.
 - Fake Store API adalah API latihan. Perubahan dari request `POST`, `PUT`, dan `DELETE` tidak disimpan permanen oleh server; katalog diperbarui di state aplikasi dan akan kembali ke data API setelah halaman dimuat ulang.
 - Filter harga berjalan di browser setelah produk dimuat; perubahan kategori memuat produk dari endpoint kategori API.
 - Commit chore: initial commit from marketplace layout, feat: add product detail page dan added: README.md file merupakan kata-kata commit dari saran AI
+
+## Link Pengumpulan
+
+Link repo github: https://github.com/GungVitzzz/Assignment-Day-30/tree/improvement
+Link Deployment: https://marketplace-catalog-product.netlify.app
+
+Maaf sebelumnya mas untuk pembuatan assignment day 40 ini saya lakukan di repo github day 30 yang mana belum dilakukan deploy jadi link deploynya belum mencakup perubahan dari lighthousenya. Maaf mas karena baru tau setelah pengumpulan tugasnya
