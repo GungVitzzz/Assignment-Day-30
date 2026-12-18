@@ -1,9 +1,18 @@
 import { useEffect, useState } from "react";
 import { fetchJson } from "@/lib/fetchJson";
 import { isProduct } from "@/lib/isProduct";
+import { initialProducts } from "@/data/initialProducts";
 
 const productsUrl = "https://fakestoreapi.com/products";
 const categoriesUrl = `${productsUrl}/categories`;
+
+const initialCategories = Array.from(
+  new Set(
+    initialProducts
+      .map((product) => product.category)
+      .filter((category) => typeof category === "string")
+  )
+);
 
 function getProductUrls(selectedCategories) {
   if (selectedCategories.length === 0) return [productsUrl];
@@ -14,9 +23,12 @@ function getProductUrls(selectedCategories) {
 }
 
 export default function useCatalogProducts(selectedCategories) {
-  const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const isUnfiltered = selectedCategories.length === 0;
+  const [products, setProducts] = useState(() =>
+    isUnfiltered ? initialProducts : []
+  );
+  const [categories, setCategories] = useState(initialCategories);
+  const [loading, setLoading] = useState(() => !isUnfiltered);
   const [error, setError] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -26,7 +38,14 @@ export default function useCatalogProducts(selectedCategories) {
     let ignore = false;
 
     async function loadProducts() {
-      setLoading(true);
+      const hasInitialFallback = isUnfiltered && initialProducts.length > 0;
+      if (hasInitialFallback) {
+        setProducts((current) =>
+          current.length === initialProducts.length ? current : initialProducts
+        );
+      } else {
+        setLoading(true);
+      }
       setError(null);
 
       try {
@@ -44,12 +63,18 @@ export default function useCatalogProducts(selectedCategories) {
         if (!productData.every(isProduct)) {
           throw new Error("Invalid product data.");
         }
-        setProducts(productData);
+        setProducts((current) =>
+          JSON.stringify(current) === JSON.stringify(productData)
+            ? current
+            : productData
+        );
       } catch (error) {
         if (ignore) return;
 
         console.error("Failed to fetch products:", error);
-        setError("Failed to load catalog. Please try again.");
+        if (!hasInitialFallback) {
+          setError("Failed to load catalog. Please try again.");
+        }
       } finally {
         if (!ignore) setLoading(false);
       }
@@ -59,7 +84,7 @@ export default function useCatalogProducts(selectedCategories) {
     return () => {
       ignore = true;
     };
-  }, [selectedCategories]);
+  }, [selectedCategories, isUnfiltered]);
 
   useEffect(() => {
     let ignore = false;
@@ -79,12 +104,18 @@ export default function useCatalogProducts(selectedCategories) {
         ) {
           throw new Error("Invalid category data.");
         }
-        setCategories(categoryData);
+        setCategories((current) =>
+          JSON.stringify(current) === JSON.stringify(categoryData)
+            ? current
+            : categoryData
+        );
       } catch (error) {
         if (ignore) return;
 
         console.error("Failed to fetch categories:", error);
-        setError("Failed to load catalog. Please try again.");
+        if (initialCategories.length === 0) {
+          setError("Failed to load catalog. Please try again.");
+        }
       }
     }
 

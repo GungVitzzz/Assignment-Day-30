@@ -21,7 +21,7 @@ export default function ProductCard({
           className="aspect-square w-full bg-card object-contain p-4"
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}
-          decoding="async"
+          decoding="sync"
           onError={(e) => {
             e.currentTarget.onerror = null;
             if (item.image) {
